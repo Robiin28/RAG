@@ -1,0 +1,21 @@
+---
+department: claims
+access_level: public
+effective_date: 2025-01-01
+version: 1
+---
+Required Documents Matrix
+
+For collision claims:
+- Driver license or government-issued identity
+- Vehicle registration
+- Incident photos
+- Repair estimate
+- Police report when required by local law
+
+For theft claims:
+- Theft report number
+- Proof of ownership
+- Last known location details
+
+If identity cannot be verified, claims processing is paused and escalated.

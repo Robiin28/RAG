@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtual environments
+venv/
+.env/
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+.env.*
+
+# Data files
+data/session_memory.json
+data/*.json
+
+# Vector index
+index_dir/
+*.faiss
+*.index
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage
+
+# Local configs
+*.local
+# Node
+node_modules/
+frontend/node_modules/
+

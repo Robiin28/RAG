@@ -1,0 +1,16 @@
+---
+department: claims
+access_level: public
+effective_date: 2024-01-01
+version: 1
+---
+Auto Policy Handbook v1
+
+Collision coverage applies when the insured vehicle collides with another vehicle or object.
+The standard collision deductible is $750 in version 1 plans.
+
+Exclusions include intentional damage, racing activity, and fraudulent claims.
+Waiting period for new coverages is 30 days from policy start date.
+
+Claims must generally be reported within 30 calendar days after the incident.
+

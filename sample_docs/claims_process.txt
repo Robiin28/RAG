@@ -1,0 +1,16 @@
+---
+department: claims
+access_level: public
+effective_date: 2025-01-01
+version: 1
+---
+Claims Process Guide
+
+Step 1: Submit incident details, policy ID, and contact information.
+Step 2: Upload required documents such as photos, police report (if applicable), and receipts.
+Step 3: Claims intake team validates identity and policy status.
+Step 4: Adjuster reviews coverage, exclusions, and deductible.
+Step 5: Customer receives decision or request for more information.
+
+Typical timeline for first review is 3 to 5 business days after all required documents are received.
+Complex claims may require additional investigation and manual review.

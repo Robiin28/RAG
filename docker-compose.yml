@@ -1,0 +1,58 @@
+services:
+  data_service:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "pip install -r requirements.data_service.txt && uvicorn data_service.main:app --host 0.0.0.0 --port 8103"
+    ports:
+      - "8103:8103"
+
+  gateway_b:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      - LLM_PROVIDER=ollama
+      - LLM_MODEL=llama3.1:8b-instruct
+      - LLM_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL_FALLBACK=llama3.1:8b
+    command: sh -c "pip install -r requirements.gateway_b.txt && uvicorn gateway_b.main:app --host 0.0.0.0 --port 8102"
+    ports:
+      - "8102:8102"
+    depends_on:
+      - data_service
+
+  gateway_a:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      - GATEWAY_B_URL=http://gateway_b:8102
+      - DATA_SERVICE_URL=http://data_service:8103
+      - LLM_PROVIDER=ollama
+      - LLM_MODEL=llama3.1:8b-instruct
+      - LLM_BASE_URL=http://host.docker.internal:11434
+      - ADMIN_TOKEN=change-me-admin-token
+      - ENFORCE_CUSTOMER_AUTH=false
+      - CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+    command: sh -c "pip install -r requirements.gateway_a.txt && uvicorn gateway_a.main:app --host 0.0.0.0 --port 8101"
+    ports:
+      - "8101:8101"
+    depends_on:
+      - gateway_b
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app/frontend
+    volumes:
+      - ./:/app
+    environment:
+      - VITE_API_BASE_URL=http://127.0.0.1:8101
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - gateway_a
